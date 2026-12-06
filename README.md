@@ -72,8 +72,7 @@ MENU
 	8. Sales report
 	9. Exit
 
-## enter number to make your choice, i.e 1-5
-
+## enter number to make your choice, i.e 1-9
 1. Is to create a product with the SKU, name, category, price, quantity, low stock thresh hold, and the status of the product
 2. Simply enter the SKU of a product to search it in the system
 3. restocking system to add more stock to an existing product, 
@@ -91,27 +90,49 @@ MENU
 automated testing script located in the src directory that facilitates 3 normal tests, 2 boundary tests, and 3 failure tests
 unittest module is used to implement better recursive testing, and it will run continually until the test is passed
 
-| test                      | input                                          | expected             | actual / pass or fail|
+### Valid and non valid
 
-| 1 add (normal)            | "PRDT-001", "Grapes", "Groceries", 3.49, 10, 5 | add successfully     | test 1 pass         
+| test                                   | input                                          | expected                        | actual / pass or fail|
+=============================================================================================================================
+| 1 add (normal)                        | "PRDT-001", "Grapes", "Groceries", 3.49, 10, 5 | add successfully                 | test 1 pass         
+=============================================================================================================================
+| 2 search (normal)                     | self.store.search_products("grapes")           | finds product                    | test 2 pass                  
+=============================================================================================================================
+| 3 restock (normal)                    | self.store.restock_product("PRDT-001", 5)      | Successful restock               | test 3 pass         
+=============================================================================================================================
+| 4 sell all (boundry)                  | self.store.record_sale("PRDT-001", 5)          | product reduced to 0             | test 4 pass
+=============================================================================================================================
+| 5 add with empty stock (boundry)      | "PRDT-001", "Grapes", "Groceries", 3.49, 0, 5  | added produces low stock alert   | test 5 pass
+=============================================================================================================================
+| 6 duplicate (failure)                 | "PRDT-001", "Apples", "Groceries", 5.99, 10, 5 | Value error                      | test 6 pass
+=============================================================================================================================
+| 7 oversale  (failure)                 | self.store.record_sale("PRDT-001", 10)         | Value error                      | test 7 pass
+============================================================================================================================= 
+| 8 negative restock (failure)          | self.store.restock_product("PRDT-001", -5)     | Value Error stock unchanged      | test 8 pass
+============================================================================================================================= 
 
-| 2 search (normal)         | self.store.search_products("grapes")           | finds product        | test 2 pass                  
+### Json 
 
-| 3 restock (normal)        | self.store.restock_product("PRDT-001", 5)      | Successful restock   | test 3 pass         
-
-| 4 sell all (boundry)      | self.store.record_sale("PRDT-001", 5)          | product reduced to 0 | test 4 pass
-
-| 5 add with empty stock    | "PRDT-001", "Grapes", "Groceries", 3.49, 0, 5  | added produces low   | test 5 pass
-    (boundry)                                                                  stock alert
-
-| 6 duplicate (failure)     | "PRDT-001", "Apples", "Groceries", 5.99, 10, 5 | Value error          | test 6 pass
-
-| 7 oversale  (failure)     | self.store.record_sale("PRDT-001", 10)         | Value error          | test 7 pass
-                                                                               stock unchanged      
-
-| 8 negative restock        | self.store.restock_product("PRDT-001", -5)     | Value Error          | test 8 pass
-    (failure)                                                                  stock unchanged
-
+| test                                  | input                                                                             | expected                  | actual / pass or fail|
+=============================================================================================================================
+| 9 Invalid product data (Failure)      | '{"PRDT-001": {"name": "Grapes"}}'                                                | StorageError              | test 9 pass         
+=============================================================================================================================
+| 10 Invalid sales (Failure)            |    "product_name": "Grapes","quantity_sold": -5,                                  | StorageErro               | test 10 pass                  
+=============================================================================================================================
+| 11 Blank product (Failure)            | Blank_inputs=[]                                                                   | ValueError                | test 11 pass         
+=============================================================================================================================
+| 12 Negative quantity (Failure)        |self.store.add_product("PRDT-001", "Grapes", "Groceries", 3.49, -5, 5)             | ValueError                | test 12 pass
+=============================================================================================================================
+| 13 add with empty stock (boundry)     |self.store.restock_product("PRDT-001", -5)                                         | ValeError:                | test 13 pass
+=============================================================================================================================
+| 14 Negative sale (failure)            | self.store.record_sale("PRDT-001", -3)                                            | Value error               | test 14 pass
+=============================================================================================================================
+| 15 Malformed products Json  (failure) | self.products_file.write_text('{"PRDT-001": invalid JSON', encoding="utf-8")      | StorageError:             | test 15 pass
+============================================================================================================================= 
+| 16 Malformed Sale Json (failure)      | self.sales_file.write_text('[invalid JSON',encoding="utf-8")                      | StorageError:             | test 16 pass
+============================================================================================================================= 
+| 17 Malformed Json perseveres inventory| self.products_file.write_text('{"PRDT-002": invalid JSON', encoding="utf-8")      |StorageError:              | test 17 pass
+============================================================================================================================= 
 
                                                                                 
 
