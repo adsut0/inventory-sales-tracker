@@ -73,9 +73,7 @@ class Product:
         self.category = validation(normalize_text(category), "Category")
         self.unit_price = validation_positive_number(normalize_price(unit_price), "Unit Price")
         self.quantity = int(validation_nonnegative_number(normalize_int(quantity, "Quantity"), "Quantity"))
-        self.low_stock_threshold = int(
-            validation_nonnegative_number(normalize_int(low_stock_threshold, "Low Stock Threshold"),
-                                          "Low Stock Threshold"))
+        self.low_stock_threshold = int(validation_nonnegative_number(normalize_int(low_stock_threshold, "Low Stock Threshold"),"Low Stock Threshold"))
         self.active_status = bool(active_status)
 
     def restock(self, amount):
@@ -94,18 +92,15 @@ class Product:
         for field, value in updates.items():
             if field in field_rules:
                 normalizer, validator, label = field_rules[field]
-
                 if field in ["quantity", "low_stock_threshold", "unit_price"]:
                     normalized = normalizer(value, label)
                 else:
                     normalized = normalizer(value)
-
                 cleaned_value = validator(normalized, label)
-
                 if field in ["quantity", "low_stock_threshold"]:
                     cleaned_value = int(cleaned_value)
-
                 setattr(self, field, cleaned_value)
+
             elif field == "active_status":
                 self.active_status = bool(updates["active_status"])
 
@@ -116,9 +111,9 @@ class InventoryManager:
         self.sales = []
 
         if initial_data:
-            self._load_legacy_data(initial_data)
+            self.load_legacy_data(initial_data)
 
-    def _load_legacy_data(self, data):
+    def load_legacy_data(self, data):
         for sku, item in data.items():
             self.inventory[sku] = Product(
                 sku=sku,
@@ -134,7 +129,6 @@ class InventoryManager:
         temp_sku = validation(normalize_sku(sku), "SKU")
         if temp_sku in self.inventory:
             raise ValueError(f"Product '{temp_sku}' already exists.")
-
         new_product = Product(sku, name, category, unit_price, quantity, low_stock_threshold, active_status)
         self.inventory[new_product.sku] = new_product
 
@@ -170,8 +164,8 @@ class InventoryManager:
             "sale_id": f"sale-{int(datetime.now().timestamp())}",
             "product_name": product.name,
             "quantity_sold": qty,
-            "total_amount": total_amount
-        })
+            "total_amount": total_amount})
+
         print(f"Sale successful! Total: ${total_amount:.2f}")
 
     def update_product(self, sku, **updates):
@@ -230,169 +224,160 @@ def sales_report(sales):
     total_revenue = 0
     for sale in sorted(sales, key=lambda x: x["timestamp"]):
         total_revenue += sale["total_amount"]
-        print(f"{sale['timestamp']} | {sale['transaction_id']} | {sale['product_name']} x{sale['quantity_sold']} | ${sale['total_amount']:.2f}")
+        print(f"{sale['timestamp']} | {sale['sale_id']} | {sale['product_name']} x{sale['quantity_sold']} | ${sale['total_amount']:.2f}")
     print(f"Total Revenue: ${total_revenue:.2f}")
 
 # COMMAND LINE MENU
-store = InventoryManager(inventory)
-while True:
-    print("\n========= Ultrabin Store Management Menu =========")
-    print("1. Add product")
-    print("2. Product search")
-    print("3. Restocking")
-    print("4. Recording a sale")
-    print("5. Product Update")
-    print("6. Inventory report")
-    print("7. Low stock report")
-    print("8. Sales report")
-    print("9. Exit")
-    choice = input("Enter your selection: ")
+if __name__ == "__main__":
+    store = InventoryManager(inventory)
 
-    try:
-        # ADD PRODUCT
-        if choice == "1":
-            sku = input("Enter SKU: ")
-            name = input("Enter product name: ")
-            category = input("Enter product category: ")
-            price = input("Enter unit price: ")
-            qty = input("Enter unit quantity: ")
-            threshold = input("Enter low stock threshold: ")
-            active_input = input(
-                "Confirm whether product is active (True or False): "
-            ).strip().lower()
+    while True:
+        print("\n========= Ultrabin Store Management Menu =========")
+        print("1. Add product")
+        print("2. Product search")
+        print("3. Restocking")
+        print("4. Recording a sale")
+        print("5. Product Update")
+        print("6. Inventory report")
+        print("7. Low stock report")
+        print("8. Sales report")
+        print("9. Exit")
+        choice = input("Enter your selection: ")
 
-            active_status = active_input == "true"
-            store.add_product(
-                sku, name, category, price,
-                qty, threshold, active_status
-            )
-            print("Product added successfully!")
+        try:
+            # ADD PRODUCT
+            if choice == "1":
+                sku = input("Enter SKU: ")
+                name = input("Enter product name: ")
+                category = input("Enter product category: ")
+                price = input("Enter unit price: ")
+                qty = input("Enter unit quantity: ")
+                threshold = input("Enter low stock threshold: ")
+                active_input = input(
+                    "Confirm whether product is active (True or False): ").strip().lower()
 
-        # PRODUCT SEARCH
-        elif choice == "2":
-            query = input("Enter SKU or product name: ")
+                active_status = active_input == "true"
+                store.add_product(sku, name, category, price, qty, threshold, active_status)
+                print("Product added successfully!")
 
-            results = store.search_products(query)
+            # PRODUCT SEARCH
+            elif choice == "2":
+                query = input("Enter SKU or product name: ")
 
-            if results:
-                print(f"\nFound {len(results)} matching product(s):")
+                results = store.search_products(query)
 
-                for product in results:
-                    print(f"\nSKU: {product.sku}")
-                    print(f"Name: {product.name}")
-                    print(f"Category: {product.category}")
-                    print(f"Price: ${product.unit_price:.2f}")
-                    print(f"Quantity: {product.quantity}")
-                    print(f"Active: {product.active_status}")
+                if results:
+                    print(f"\nFound {len(results)} matching product(s):")
+
+                    for product in results:
+                        print(f"\nSKU: {product.sku}")
+                        print(f"Name: {product.name}")
+                        print(f"Category: {product.category}")
+                        print(f"Price: ${product.unit_price:.2f}")
+                        print(f"Quantity: {product.quantity}")
+                        print(f"Active: {product.active_status}")
+                else:
+                    print("No products found.")
+
+            # RESTOCK PRODUCT
+            elif choice == "3":
+                sku = input("Enter SKU to restock: ")
+                amount = input("Enter quantity to add: ")
+                store.restock_product(sku, amount)
+                print("Product restocked successfully!")
+
+            # RECORD SALE
+            elif choice == "4":
+                sku = input("Enter SKU sold: ")
+                amount = input("Enter quantity sold: ")
+                store.record_sale(sku, amount)
+
+            # UPDATE PRODUCT
+            elif choice == "5":
+                sku = input("Enter SKU of product to update: ")
+                print("Leave any field blank to keep its current value.")
+
+                updates = {}
+                name = input("New product name: ").strip()
+                category = input("New category: ").strip()
+                price = input("New unit price: ").strip()
+                qty = input("New quantity: ").strip()
+                threshold = input("New low stock threshold: ").strip()
+
+                if name:
+                    updates["name"] = name
+                if category:
+                    updates["category"] = category
+                if price:
+                    updates["unit_price"] = price
+                if qty:
+                    updates["quantity"] = qty
+                if threshold:
+                    updates["low_stock_threshold"] = threshold
+                store.update_product(sku, **updates)
+                print("Product updated successfully!")
+
+            # INVENTORY REPORT
+            elif choice == "6":
+                print("\n--- COMPLETE INVENTORY ---")
+                total_value = 0
+                for sku, product in sorted(store.inventory.items()):
+                    if product.active_status:
+                        value = product.unit_price * product.quantity
+                        total_value += value
+                        print(
+                            f"{sku} | {product.name} | "
+                            f"{product.category} | "
+                            f"${product.unit_price:.2f} | "
+                            f"Qty: {product.quantity} | "
+                            f"Value: ${value:.2f}" )
+                print(f"Total Inventory Value: ${total_value:.2f}")
+
+            # LOW STOCK REPORT
+            elif choice == "7":
+                print("\n--- LOW STOCK ALERTS ---")
+                found = False
+                for sku, product in sorted(store.inventory.items()):
+                    if (product.active_status and
+                        product.quantity <= product.low_stock_threshold):
+                        found = True
+                        print(
+                            f"{sku} | {product.name} | "
+                            f"Stock: {product.quantity} | "
+                            f"Threshold: {product.low_stock_threshold}" )
+
+
+                if not found:
+                    print("No low-stock items.")
+
+            # SALES REPORT
+            elif choice == "8":
+                print("\n--- SALES HISTORY ---")
+                if not store.sales:
+                    print("No sales recorded yet.")
+                else:
+                    total_revenue = 0
+                    for sale in sorted(store.sales, key=lambda x: x["timestamp"]):
+                        total_revenue += sale["total_amount"]
+                        print(
+                            f"{sale['timestamp']} | "
+                            f"{sale['sale_id']} | "
+                            f"{sale['product_name']} x"
+                            f"{sale['quantity_sold']} | "
+                            f"${sale['total_amount']:.2f}"
+                        )
+                    print(f"Total Revenue: ${total_revenue:.2f}")
+
+            # EXIT
+            elif choice == "9":
+                print("Exiting Ultrabin Store Management Menu.")
+                break
             else:
-                print("No products found.")
+                print("Invalid selection. Please enter a number from 1 to 9.")
 
-        # RESTOCK PRODUCT
-        elif choice == "3":
-            sku = input("Enter SKU to restock: ")
-            amount = input("Enter quantity to add: ")
-            store.restock_product(sku, amount)
-            print("Product restocked successfully!")
-
-        # RECORD SALE
-        elif choice == "4":
-            sku = input("Enter SKU sold: ")
-            amount = input("Enter quantity sold: ")
-
-            store.record_sale(sku, amount)
-
-        # UPDATE PRODUCT
-        elif choice == "5":
-            sku = input("Enter SKU of product to update: ")
-            print("Leave any field blank to keep its current value.")
-
-            updates = {}
-            name = input("New product name: ").strip()
-            category = input("New category: ").strip()
-            price = input("New unit price: ").strip()
-            qty = input("New quantity: ").strip()
-            threshold = input("New low stock threshold: ").strip()
-
-            if name:
-                updates["name"] = name
-            if category:
-                updates["category"] = category
-            if price:
-                updates["unit_price"] = price
-            if qty:
-                updates["quantity"] = qty
-            if threshold:
-                updates["low_stock_threshold"] = threshold
-            store.update_product(sku, **updates)
-            print("Product updated successfully!")
-
-        # INVENTORY REPORT
-        elif choice == "6":
-            print("\n--- COMPLETE INVENTORY ---")
-            total_value = 0
-            for sku, product in sorted(store.inventory.items()):
-                if product.active_status:
-                    value = product.unit_price * product.quantity
-                    total_value += value
-                    print(
-                        f"{sku} | {product.name} | "
-                        f"{product.category} | "
-                        f"${product.unit_price:.2f} | "
-                        f"Qty: {product.quantity} | "
-                        f"Value: ${value:.2f}"
-                    )
-            print(f"Total Inventory Value: ${total_value:.2f}")
-
-        # LOW STOCK REPORT
-        elif choice == "7":
-            print("\n--- LOW STOCK ALERTS ---")
-            found = False
-            for sku, product in sorted(store.inventory.items()):
-                if (product.active_status and
-                    product.quantity <= product.low_stock_threshold):
-                    found = True
-                    print(
-                        f"{sku} | {product.name} | "
-                        f"Stock: {product.quantity} | "
-                        f"Threshold: {product.low_stock_threshold}"
-                    )
-
-            if not found:
-                print("No low-stock items.")
-
-        # SALES REPORT
-        elif choice == "8":
-            print("\n--- SALES HISTORY ---")
-            if not store.sales:
-                print("No sales recorded yet.")
-            else:
-                total_revenue = 0
-                for sale in sorted(
-                    store.sales,
-                    key=lambda x: x["timestamp"]
-                ):
-                    total_revenue += sale["total_amount"]
-                    print(
-                        f"{sale['timestamp']} | "
-                        f"{sale['transaction_id']} | "
-                        f"{sale['product_name']} x"
-                        f"{sale['quantity_sold']} | "
-                        f"${sale['total_amount']:.2f}"
-                    )
-                print(f"Total Revenue: ${total_revenue:.2f}")
-
-        # EXIT
-        elif choice == "9":
-            print("Exiting Ultrabin Store Management Menu.")
-            break
-        else:
-            print("Invalid selection. Please enter a number from 1 to 9.")
-
-    except ValueError as e:
-        print(f"Input or validation error: {e}")
-
-    except KeyError as e:
-        print(f"Product error: {e}")
-
-    except Exception as e:
-        print(f"An unexpected error occurred: {e}")
+        except ValueError as e:
+            print(f"Input or validation error: {e}")
+        except KeyError as e:
+            print(f"Product error: {e}")
+        except Exception as e:
+            print(f"An unexpected error occurred: {e}")
