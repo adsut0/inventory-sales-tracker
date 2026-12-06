@@ -102,13 +102,11 @@ unittest module is used to implement better recursive testing, and it will run c
 | 4 sell all (boundry)      | self.store.record_sale("PRDT-001", 5)          | product reduced to 0 | test 4 pass
 
 | 5 add with empty stock    | "PRDT-001", "Grapes", "Groceries", 3.49, 0, 5  | added produces low   | test 5 pass
-
     (boundry)                                                                  stock alert
 
 | 6 duplicate (failure)     | "PRDT-001", "Apples", "Groceries", 5.99, 10, 5 | Value error          | test 6 pass
 
 | 7 oversale  (failure)     | self.store.record_sale("PRDT-001", 10)         | Value error          | test 7 pass
-
                                                                                stock unchanged      
 
 | 8 negative restock        | self.store.restock_product("PRDT-001", -5)     | Value Error          | test 8 pass
