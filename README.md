@@ -9,12 +9,10 @@ to better accommodate future furnishings
 ### SKU Layout 
 
 | SKU      | Name   | Catagory  | Unit Price | Quantity  | Low-stock Threshold  | Active status |
-
-| PRDT-001 | Grapes | Groceries | 3.49       | 40        | 10                   | True |
-
-| PRDT-002 | Apples | Groceries | 5.99       | 50        | 7                    | True |
-
-| PRDT-003 | Milk   | Groceries | 6.99       | 70        | 15                   | True |
+| -------- | ------ | --------- | ---------- | --------- | -------------------- | ------------- | 
+| PRDT-001 | Grapes | Groceries | 3.49       | 40        | 10                   | True 		|
+| PRDT-002 | Apples | Groceries | 5.99       | 50        | 7                    | True 		|
+| PRDT-003 | Milk   | Groceries | 6.99       | 70        | 15                   | True 		|
 
 ### Inventory line format 
 
