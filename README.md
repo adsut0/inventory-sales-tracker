@@ -93,6 +93,7 @@ unittest module is used to implement better recursive testing, and it will run c
 ### Valid and non valid
 
 | test                                  | input                                          | expected                         | actual / pass or fail|
+| ------------------------------------- | ---------------------------------------------- | -------------------------------- | -------------------- |
 | 1 add (normal)                        | "PRDT-001", "Grapes", "Groceries", 3.49, 10, 5 | add successfully                 | test 1 pass          |  
 | 2 search (normal)                     | self.store.search_products("grapes")           | finds product                    | test 2 pass          |        
 | 3 restock (normal)                    | self.store.restock_product("PRDT-001", 5)      | Successful restock               | test 3 pass          |
@@ -106,6 +107,7 @@ unittest module is used to implement better recursive testing, and it will run c
 ### Json 
 
 | test                                  | input                                                                             | expected                  | actual / pass or fail|
+| ------------------------------------- | --------------------------------------------------------------------------------- | ------------------------- | -------------------- |
 | 9 Invalid product data (Failure)      | '{"PRDT-001": {"name": "Grapes"}}'                                                | StorageError:             | test 9 pass          |
 | 10 Invalid sales (Failure)            |    "product_name": "Grapes","quantity_sold": -5,                                  | StorageError:             | test 10 pass         |         
 | 11 Blank product (Failure)            | Blank_inputs=[]                                                                   | ValueError:               | test 11 pass         |
