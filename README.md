@@ -3,21 +3,20 @@ This is a project designed to facilitate Product management for the fictional Ul
 The program needs to be able to manage products based on an SKU system with a name, category, price, quantity,
 low stock threshold, and finally an activity status.
 
-### Change log
+### change log
 
-- 10/16/26 Created repo and began project.
-- 10/26/26 finished product data and validation for prototype.
-- 10/27/26 the working menu loop is completed and prototype is disregarded, begin working on main file.
-- 11/8/26 String handling, dictionary implementation, and product class is finished.
-- 11/15/26 Began working on first implementation of test suite.
-- 11/17/26 Test suite is finished, reworking some parts of the main program to better accommodate it file searching.
-- 11/26/26 Main program is complete, split the program into different modules models.py, inventory.py, reports.py, storage.py, and main.py.
-- 12/6/26 Big day, completed persistent json data saving and loading. Also implemented inheritance and recursive helper for counting quantities in reports. Also begin final report and powerpoint
-- 12/7/26 (birthday update) fixed and reformated some readme issues 
-- 12/9/26 Finally finished reports and PowerPoint. final commit tonight.
+- 10/16/26 - Created repo and began project.
+- 10/26/26 -  finished product data and validation for prototype.
+- 10/27/26 - the working menu loop is completed and prototype is disregarded, begin working on main file.
+- 11/8/26 - String handling, dictionary implementation, and product class is finished.
+- 11/15/26 - Began working on first implementation of test suite.
+- 11/17/26 - Test suite is finished, reworking some parts of the main program to better accommodate it file searching
+- 11/26/26 - Main program is complete, split the program into different modules models.py, inventory.py, reports.py, storage.py, and main.py.
+- 12/6/26 - Big day, completed persistent json data saving and loading. Also implemented inheritance and recursive helper for counting quantities in reports. Also begin final report and powerpoint
+- 12/7/26 - (birthday update) fixed and reformated some readme issues 
+- 12/9/26 - Finally finished reports and PowerPoint. final commit tonight.
 
 ### Setup
-
 1. **Clone the repository**
    ```bash
    git clone https://github.com/adsut0/inventory-sales-tracker.git
@@ -30,6 +29,10 @@ low stock threshold, and finally an activity status.
    ```bash
    python3 testingsuite.py 
    ```
+### Testing suite
+
+Automated testing script located in the src directory that facilitates 3 normal tests, 2 boundary tests, and 3 failure tests
+unittest module is used to implement better recursive testing, and it will run continually until the test is passed
 
 ### SKU Layout 
 
@@ -40,70 +43,70 @@ low stock threshold, and finally an activity status.
 | PRDT-003 | Milk   | Groceries | 6.99       | 70        | 15                   | True 		|
 
 ### Project Layout
-
-```text
-├── inventory
-│   ├── imports
-│   └── (Class) InventoryManager
-│       ├── add_product
-│       ├── search_product
-│       ├── restock_product
-│       ├── record_sale
-│       └── update_product
-├── main
-│   ├── imports (InventoryManager, load_data, save_data, StorageError)
-│   └── Ultrabin Store Management Menu
-│       └── if, elif, else loop
-├── models
-│   ├── normalize_sku
-│   ├── normalize_text
-│   ├── normalize_price
-│   ├── normalize_int
-│   ├── validation
-│   ├── validation_positive_number
-│   ├── validation_nonnegative_number
-│   └── Class Product
-│       ├── (sku format) __init__
-│       ├── restock
-│       └── update_fields
-├── reports
-│   ├── imports
-│   ├── inventory_report
-│   ├── recursive_total_quantity
-│   ├── lowstock_report
-│   └── sales_report
-├── storage
-│   ├── imports
-│   ├── directory-searching
-│   │   └── Class StorageError(Exception)
-│   ├── load_json
-│   ├── validate_products
-│   ├── validate_sales
-│   ├── load_data
-│   └── save_data
-└── testsuite
-    └── imports/directory-searching
-        ├── Class TestInventory
-        │   ├── setUp
-        │   ├── test_add_product
-        │   ├── test_search_product
-        │   ├── test_restock_product
-        │   ├── test_sell_all_stock
-        │   ├── test_zero_quantity
-        │   ├── test_duplicate_sku
-        │   └── test_negative_restock
-        └── Class TestDataValidation
-            ├── setUp
-            ├── tearDown
-            ├── test_invalid_product_row
-            ├── test_invalid_sales_row
-            ├── test_blank_product_inputs
-            ├── test_negative_initial_quantity
-            ├── test_negative_sale_quantity
-            ├── test_malformed_products_json
-            ├── test_malformed_sales_json
-            └── test_malformed_json_preserves_inventory
-```
+├──inventory
+|	└──imports 
+|	└──(Class)InventoryManager
+| 		├──add_product
+|		├──search_product
+|		├──restock_product
+|		├──record_sale 
+|		└──update_product
+├──main	
+|  └──imports (InventoryManager, load_data, save_data, StorageError)
+|  └──Ultrabin Store Management Menu
+|	└──if,elif, else loop
+├──models
+|	├──normalize_sku
+|	├──normalize_text
+|	├──normalize_price
+|	├──normalize_int
+|	├──validation
+|	├──validation_positive_number
+|	└──validation_nonnegative_number
+|	└──Class Product:
+|		└── (sku format)__init__
+|		├──restock
+|		└──update_fields	
+├──reports
+|	└──imports
+|	├──inventory_report
+|	├──recursive_total_quantity
+|	├──lowstock_report
+|	└──sales_report
+├──storage
+|	└──imports
+|	└──directory-searching
+|		└──Class StorageError(Exception)
+|	├──load_json
+|	├──validate_products
+|	├──validate_sales
+|	├──load_data
+|	└──save_data
+|	
+|	
+└──testsuite
+	└──imports/directory-searching
+		├──Class TestInventory
+		|	├──setUp
+		|	├──test_add_product
+		|	├──test_search_product
+		|	├──test_search_product
+		|	├──test_restock_product
+		|	├──test_sell_all_stock
+		|	├──test_zero_quantity
+		|	├──test_duplicate_sku
+		|	├──test_negative_restock
+		└──Class TestDataValidation
+			├──setUp
+			├──tearDown
+			├──test_invalid_product_row
+			├──test_invalid_sales_row
+			├──test_blank_product_inputs
+			├──test_negative_initial_quantity
+			├──test_negative_sale_quantity
+			├──test_malformed_products_json
+			├──test_malformed_sales_json
+			└──test_malformed_json_preserves_inventory
 
 ## DEMO MENU
 =========Ultrabin Store Management Menu=========
@@ -131,10 +134,12 @@ low stock threshold, and finally an activity status.
 8. Prints a list of all past sales
 9. does as it says just exits the program nice and cleanly
 
-## Testing suite
+### limitations
 
-Automated testing script located in the src directory that facilitates 3 normal tests, 2 boundary tests, and 3 failure tests
-unittest module is used to implement better recursive testing, and it will run continually until the test is passed
+- Cannot delete product or sales data from the cli menu.
+- There could be errors when using on windows as I have only developed on linux and wrote this arround using bash, however the os module should handle that.
+- Testing suite could always be more robust.
+- Orginisation may be a little odd when it comes to imports as i found it easier to import idividual functions when I didnt spesifically need classes  
 
 ### Valid and non valid
 
