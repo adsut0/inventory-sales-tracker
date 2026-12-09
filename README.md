@@ -4,18 +4,20 @@ The program needs to be able to manage products based on an SKU system with a na
 low stock threshold, and finally an activity status.
 
 ### Change log
-10/16/26 - Created repo and began project.
-10/26/26 -  finished product data and validation for prototype.
-10/27/26 - the working menu loop is completed and prototype is disregarded, begin working on main file.
-11/8/26 - String handling, dictionary implementation, and product class is finished.
-11/15/26 - Began working on first implementation of test suite.
-11/17/26 - Test suite is finished, reworking some parts of the main program to better accommodate it file searching
-11/26/26 - Main program is complete, split the program into different modules models.py, inventory.py, reports.py, storage.py, and main.py.
-12/6/26 - Big day, completed persistent json data saving and loading. Also implemented inheritance and recursive helper for counting quantities in reports. Also begin final report and powerpoint
-12/7/26 - (birthday update) fixed and reformated some readme issues 
-12/9/26 - Finally finished reports and PowerPoint. final commit tonight.
+
+- 10/16/26 Created repo and began project.
+- 10/26/26 finished product data and validation for prototype.
+- 10/27/26 the working menu loop is completed and prototype is disregarded, begin working on main file.
+- 11/8/26 String handling, dictionary implementation, and product class is finished.
+- 11/15/26 Began working on first implementation of test suite.
+- 11/17/26 Test suite is finished, reworking some parts of the main program to better accommodate it file searching.
+- 11/26/26 Main program is complete, split the program into different modules models.py, inventory.py, reports.py, storage.py, and main.py.
+- 12/6/26 Big day, completed persistent json data saving and loading. Also implemented inheritance and recursive helper for counting quantities in reports. Also begin final report and powerpoint
+- 12/7/26 (birthday update) fixed and reformated some readme issues 
+- 12/9/26 Finally finished reports and PowerPoint. final commit tonight.
 
 ### Setup
+
 1. **Clone the repository**
    ```bash
    git clone https://github.com/adsut0/inventory-sales-tracker.git
@@ -30,34 +32,12 @@ low stock threshold, and finally an activity status.
    ```
 
 ### SKU Layout 
+
 | SKU      | Name   | Catagory  | Unit Price | Quantity  | Low-stock Threshold  | Active status |
 | -------- | ------ | --------- | ---------- | --------- | -------------------- | ------------- | 
 | PRDT-001 | Grapes | Groceries | 3.49       | 40        | 10                   | True 		|
 | PRDT-002 | Apples | Groceries | 5.99       | 50        | 7                    | True 		|
 | PRDT-003 | Milk   | Groceries | 6.99       | 70        | 15                   | True 		|
-
-*** Inventory line format 
-
-~~**`[SKU] Name: [Name] | Cat: [Category] | Price: $[Unit Price] | Qty: [Quantity] [ALERT if Qty <= Threshold]`**
-
-~~**`Example output`**
-
-~~**`[PRDT-002] Name: Apples | [SKU] - [Name] x [Qty Sold] @ $[Unit Price] = $`**
-
-~~**`Sales receipt line format`**
-
-~~**`[SKU] - [Name] x [Qty Sold] @ $[Unit Price] = $[Subtotal]`**
-
-~~**`PRDT-3 - Milk x 3 @ $6.99 = $20.97`**
-
-~~**`======Acceptance verification======`**
-
-~~**`Known sale: 3 Units`**
-
-~~**`Expected remaining quantities: 14-3 = 11 (passes check)`**
-
-~~**`Expected total: 3*3.49 = $10.47 (passes check)`**
-
 
 ### Project Layout
 
