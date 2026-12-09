@@ -16,7 +16,6 @@ if str(SRC_DIR) not in sys.path:
 from inventory import InventoryManager
 from storage import load_data, StorageError
 
-
 class TestInventory(unittest.TestCase):
 
     def setUp(self):
@@ -209,7 +208,6 @@ class TestDataValidation(unittest.TestCase):
     def test_malformed_json_preserves_inventory(self):
         self.store.add_product("PRDT-001", "Grapes", "Groceries", 3.49, 10, 5)
         original_quantity = self.store.inventory["PRDT-001"].quantity
-
         self.products_file.write_text('{"PRDT-002": invalid JSON', encoding="utf-8")
 
         with self.assertRaises(StorageError):
@@ -221,7 +219,6 @@ class TestDataValidation(unittest.TestCase):
         self.assertIn("PRDT-001", self.store.inventory)
         self.assertEqual(self.store.inventory["PRDT-001"].quantity, original_quantity)
         self.assertNotIn("PRDT-002", self.store.inventory)
-
 
 if __name__ == "__main__":
     unittest.main()

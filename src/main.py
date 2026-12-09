@@ -1,13 +1,27 @@
 #Imports
-from inventory import InventoryManager
+from inventory import (InventoryManager, Product)
 from storage import (load_data, save_data, StorageError)
-
+from operator import itemgetter
 #initialize store data
 store = InventoryManager()
+
 try:
     products, sales = load_data()
-    store.load_legacy_data(products)
+    for sku, data in products.items():
+        product = Product(
+            sku,
+            data["name"],
+            data["category"],
+            data["unit_price"],
+            data["quantity"],
+            data["low_stock_threshold"],
+            data["active_status"]
+        )
+
+        store.inventory[sku] = product
+
     store.sales = sales
+
     print("Saved inventory and sales loaded successfully.")
 
 except StorageError as error:
@@ -16,14 +30,13 @@ except StorageError as error:
 
 # COMMAND LINE MENU
 def main():
-
     while True:
         print("\n========= Ultrabin Store Management Menu =========")
         print("1. Add product")
         print("2. Product search")
-        print("3. Restocking")
+        print("3. Restock product")
         print("4. Record a sale")
-        print("5. Product Update")
+        print("5. Product update")
         print("6. Inventory report")
         print("7. Low stock report")
         print("8. Sales report")
@@ -31,10 +44,6 @@ def main():
         choice = input("Enter your selection: ")
 
         try:
-            # SAVING
-            if choice in ("1", "3", "4", "5"):
-                save_data(store.inventory, store.sales)
-                print("Data saved successfully.")
             # ADD PRODUCT
             if choice == "1":
                 sku = input("Enter SKU: ")
@@ -43,12 +52,13 @@ def main():
                 price = input("Enter unit price: ")
                 qty = input("Enter unit quantity: ")
                 threshold = input("Enter low stock threshold: ")
-                active_input = input(
-                    "Confirm whether product is active (True or False): ").strip().lower()
 
+                active_input = input("Confirm whether product is active (True or False): ").strip().lower()
                 active_status = active_input == "true"
+
                 store.add_product(sku, name, category, price, qty, threshold, active_status)
-                print("Product added successfully!")
+                save_data(store.inventory, store.sales)
+                print("Product added and saved successfully!")
 
             # PRODUCT SEARCH
             elif choice == "2":
@@ -74,13 +84,16 @@ def main():
                 sku = input("Enter SKU to restock: ")
                 amount = input("Enter quantity to add: ")
                 store.restock_product(sku, amount)
-                print("Product restocked successfully!")
+                save_data(store.inventory, store.sales)
+                print("Product restocked and saved successfully!")
 
             # RECORD SALE
             elif choice == "4":
                 sku = input("Enter SKU sold: ")
                 amount = input("Enter quantity sold: ")
+                save_data(store.inventory, store.sales)
                 store.record_sale(sku, amount)
+                print("Sale Recorded successfully!")
 
             # UPDATE PRODUCT
             elif choice == "5":
@@ -105,6 +118,7 @@ def main():
                 if threshold:
                     updates["low_stock_threshold"] = threshold
                 store.update_product(sku, **updates)
+                save_data(store.inventory, store.sales)
                 print("Product updated successfully!")
 
             # INVENTORY REPORT
@@ -147,7 +161,7 @@ def main():
                     print("No sales recorded yet.")
                 else:
                     total_revenue = 0
-                    for sale in sorted(store.sales, key=lambda x: x["timestamp"]):
+                    for sale in sorted(store.sales, key=itemgetter("timestamp")):
                         total_revenue += sale["total_amount"]
                         print(
                             f"{sale['timestamp']} | "

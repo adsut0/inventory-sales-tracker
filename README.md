@@ -3,18 +3,40 @@ This is a project designed to facilitate Product management for the fictional Ul
 The program needs to be able to manage products based on an SKU system with a name, category, price, quantity,
 low stock threshold, and finally an activity status.
 
-The scope of this project as of now is everchanging and the project will have to constantly have portions of it rewritten
-to better accommodate future furnishings 
+###change log
+10/16/26 - Created repo and began project.
+10/26/26 -  finished product data and validation for prototype.
+10/27/26 - the working menu loop is completed and prototype is disregarded, begin working on main file.
+11/8/26 - String handling, dictionary implementation, and product class is finished.
+11/15/26 - Began working on first implementation of test suite.
+11/17/26 - Test suite is finished, reworking some parts of the main program to better accommodate it file searching
+11/26/26 - Main program is complete, split the program into different modules models.py, inventory.py, reports.py, storage.py, and main.py.
+12/6/26 - Big day, completed persistent json data saving and loading. Also implemented inheritance and recursive helper for counting quantities in reports. Also begin final report and powerpoint
+12/7/26 - (birthday update) fixed and reformated some readme issues 
+12/9/26 - Finally finished reports and PowerPoint. final commit tonight.
+
+### Setup
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/adsut0/inventory-sales-tracker.git
+   ```
+2. **Navigate to the (/src) directory and run main with python3**
+   ```bash
+   python3 main.py 
+   ```
+3. **To run the testing suite, run testingsuite.py**
+   ```bash
+   python3 testingsuite.py 
+   ```
 
 ### SKU Layout 
-
 | SKU      | Name   | Catagory  | Unit Price | Quantity  | Low-stock Threshold  | Active status |
 | -------- | ------ | --------- | ---------- | --------- | -------------------- | ------------- | 
 | PRDT-001 | Grapes | Groceries | 3.49       | 40        | 10                   | True 		|
 | PRDT-002 | Apples | Groceries | 5.99       | 50        | 7                    | True 		|
 | PRDT-003 | Milk   | Groceries | 6.99       | 70        | 15                   | True 		|
 
-### Inventory line format 
+*** Inventory line format 
 
 ~~**`[SKU] Name: [Name] | Cat: [Category] | Price: $[Unit Price] | Qty: [Quantity] [ALERT if Qty <= Threshold]`**
 
@@ -36,26 +58,72 @@ to better accommodate future furnishings
 
 ~~**`Expected total: 3*3.49 = $10.47 (passes check)`**
 
+
 ### Project Layout
-imports
-|-inventory
-|normalisations 
-    |Class Product 
-        |--restock 
-        |--update_fields 
-    |Class InventoryManager
-	    |--#legacy data (temporary)
-        |--add_product
-	    |--search_products
-	    |--restock_product
-	    |--record_sale
-	    |--update_product
-|#prints(not a class)
-|print_product_state
-|inventory_report
-|low_stock_report
-|sales_report
-MENU
+├──inventory
+|	└──imports 
+|	└──(Class)InventoryManager
+| 		├──add_product
+|		├──search_product
+|		├──restock_product
+|		├──record_sale 
+|		└──update_product
+├──main	
+|  └──imports (InventoryManager, load_data, save_data, StorageError)
+|  └──Ultrabin Store Management Menu
+|	└──if,elif, else loop
+├──models
+|	├──normalize_sku
+|	├──normalize_text
+|	├──normalize_price
+|	├──normalize_int
+|	├──validation
+|	├──validation_positive_number
+|	└──validation_nonnegative_number
+|	└──Class Product:
+|		└── (sku format)__init__
+|		├──restock
+|		└──update_fields	
+├──reports
+|	└──imports
+|	├──inventory_report
+|	├──recursive_total_quantity
+|	├──lowstock_report
+|	└──sales_report
+├──storage
+|	└──imports
+|	└──directory-searching
+|		└──Class StorageError(Exception)
+|	├──load_json
+|	├──validate_products
+|	├──validate_sales
+|	├──load_data
+|	└──save_data
+|	
+|	
+└──testsuite
+	└──imports/directory-searching
+		├──Class TestInventory
+		|	├──setUp
+		|	├──test_add_product
+		|	├──test_search_product
+		|	├──test_search_product
+		|	├──test_restock_product
+		|	├──test_sell_all_stock
+		|	├──test_zero_quantity
+		|	├──test_duplicate_sku
+		|	├──test_negative_restock
+		└──Class TestDataValidation
+			├──setUp
+			├──tearDown
+			├──test_invalid_product_row
+			├──test_invalid_sales_row
+			├──test_blank_product_inputs
+			├──test_negative_initial_quantity
+			├──test_negative_sale_quantity
+			├──test_malformed_products_json
+			├──test_malformed_sales_json
+			└──test_malformed_json_preserves_inventory
 
 ## DEMO MENU
 =========Ultrabin Store Management Menu=========
@@ -114,8 +182,7 @@ unittest module is used to implement better recursive testing, and it will run c
 | 14 Negative sale (failure)            | self.store.record_sale("PRDT-001", -3)                                            | Value error               | test 14 pass	       |
 | 15 Malformed products Json  (failure) | self.products_file.write_text('{"PRDT-001": invalid JSON', encoding="utf-8")      | StorageError:             | test 15 pass	       |
 | 16 Malformed Sale Json (failure)      | self.sales_file.write_text('[invalid JSON',encoding="utf-8")                      | StorageError:             | test 16 pass	       |
-| 17 Malformed Json perseveres inventory| self.products_file.write_text('{"PRDT-002": invalid JSON', encoding="utf-8")      |StorageError:              | test 17 pass	       |
-
+| 17 Malformed Json perseveres inventory| self.products_file.write_text('{"PRDT-002": invalid JSON', encoding="utf-8")      | StorageError:             | test 17 pass	       |
 
                                                                                 
 

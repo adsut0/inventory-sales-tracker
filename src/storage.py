@@ -1,18 +1,17 @@
 import json
 import os
 import tempfile
-
 from pathlib import Path
+
 # DATA DIRECTORY
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 PRODUCTS_FILE = DATA_DIR / "products.json"
 SALES_FILE = DATA_DIR / "sales.json"
 
-
+# LOAD JSON FILE
 class StorageError(Exception):
     pass
-# LOAD JSON FILE
 
 def load_json(file_path, default):
     if not file_path.exists():
@@ -128,6 +127,7 @@ def load_data():
 
 
 # SAVE JSON
+
 def save_json(file_path, data):
     temp_path = None
     try:
@@ -164,6 +164,5 @@ def save_data(inventory, sales):
 
     validate_products(products_data)
     validate_sales(sales)
-
     save_json(PRODUCTS_FILE, products_data)
     save_json(SALES_FILE, sales)

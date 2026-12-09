@@ -3,15 +3,18 @@ def normalize_sku(sku):
     if not isinstance(sku,str):
         raise ValueError("Validation Error: SKU must start with text")
     return sku.strip().upper()
+
 def normalize_text(text):
     if not isinstance(text, str):
         raise ValueError("ValidationError: Input must be text")
     return " ".join(text.strip().split()).title()
+
 def normalize_price(price):
     try:
         return round(float(price), 2)
     except (ValueError, TypeError):
         raise ValueError("Validation Error: Price must be a valid number")
+
 def normalize_int(val, field_name="Value"):
     try:
         return int(val)
@@ -23,16 +26,18 @@ def validation(val, field_name):
     if not isinstance(val, str) or not val.strip():
         raise ValueError(f"Validation Error: {field_name} cannot be empty.")
     return val.strip()
+
 def validation_positive_number(val, field_name):
     if isinstance(val, bool) or not isinstance(val, (int, float)) or val <= 0:
         raise ValueError(f"Validation Error: {field_name} must be a positive number.")
     return val
+
 def validation_nonnegative_number(val, field_name=None):
     if isinstance(val, bool) or not isinstance(val, (int, float)) or val < 0:
         raise ValueError(f"Validation Error: {field_name or 'Value'} must be 0 or greater.")
     return val
 
-# ADDING NEW PRODUCT
+# Defining the SKU format
 class Product:
     def __init__(self, sku, name, category, unit_price, quantity, low_stock_threshold, active_status=True):
         self.sku = validation(normalize_sku(sku), "SKU")
@@ -70,3 +75,4 @@ class Product:
 
             elif field == "active_status":
                 self.active_status = bool(updates["active_status"])
+

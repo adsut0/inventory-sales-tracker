@@ -1,26 +1,12 @@
 from datetime import datetime
-from models import ( Product, normalize_sku, validation, normalize_int, validation_positive_number)
+from models import ( Product, normalize_sku, validation, normalize_int, validation_positive_number, normalize_text, normalize_price, validation_nonnegative_number)
 
 class InventoryManager:
-    def __init__(self, initial_data=None):
+    def __init__(self):
         self.inventory = {}
         self.sales = []
 
-        if initial_data:
-            self.load_legacy_data(initial_data)
-
-    def load_legacy_data(self, data):
-        for sku, item in data.items():
-            self.inventory[sku] = Product(
-                sku=sku,
-                name=item["name"],
-                category=item["category"],
-                unit_price=item["unit_price"],
-                quantity=item["quantity"],
-                low_stock_threshold=item["low_stock_threshold"],
-                active_status=item["active_status"])
 #product management functions
-
 # ADD PRODUCT
     def add_product(self, sku, name, category, unit_price, quantity, low_stock_threshold, active_status=True):
         temp_sku = validation(normalize_sku(sku), "SKU")
@@ -65,7 +51,6 @@ class InventoryManager:
             "product_name": product.name,
             "quantity_sold": qty,
             "total_amount": total_amount})
-
         print(f"Sale successful! Total: ${total_amount:.2f}")
 
 # UPDATE PRODUCT
