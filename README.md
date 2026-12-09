@@ -43,70 +43,70 @@ unittest module is used to implement better recursive testing, and it will run c
 | PRDT-003 | Milk   | Groceries | 6.99       | 70        | 15                   | True 		|
 
 ### Project Layout
-├──inventory
-|	└──imports 
-|	└──(Class)InventoryManager
-| 		├──add_product
-|		├──search_product
-|		├──restock_product
-|		├──record_sale 
-|		└──update_product
-├──main	
-|  └──imports (InventoryManager, load_data, save_data, StorageError)
-|  └──Ultrabin Store Management Menu
-|	└──if,elif, else loop
-├──models
-|	├──normalize_sku
-|	├──normalize_text
-|	├──normalize_price
-|	├──normalize_int
-|	├──validation
-|	├──validation_positive_number
-|	└──validation_nonnegative_number
-|	└──Class Product:
-|		└── (sku format)__init__
-|		├──restock
-|		└──update_fields	
-├──reports
-|	└──imports
-|	├──inventory_report
-|	├──recursive_total_quantity
-|	├──lowstock_report
-|	└──sales_report
-├──storage
-|	└──imports
-|	└──directory-searching
-|		└──Class StorageError(Exception)
-|	├──load_json
-|	├──validate_products
-|	├──validate_sales
-|	├──load_data
-|	└──save_data
-|	
-|	
-└──testsuite
-	└──imports/directory-searching
-		├──Class TestInventory
-		|	├──setUp
-		|	├──test_add_product
-		|	├──test_search_product
-		|	├──test_search_product
-		|	├──test_restock_product
-		|	├──test_sell_all_stock
-		|	├──test_zero_quantity
-		|	├──test_duplicate_sku
-		|	├──test_negative_restock
-		└──Class TestDataValidation
-			├──setUp
-			├──tearDown
-			├──test_invalid_product_row
-			├──test_invalid_sales_row
-			├──test_blank_product_inputs
-			├──test_negative_initial_quantity
-			├──test_negative_sale_quantity
-			├──test_malformed_products_json
-			├──test_malformed_sales_json
-			└──test_malformed_json_preserves_inventory
+
+```text
+├── inventory
+│   ├── imports
+│   └── (Class) InventoryManager
+│       ├── add_product
+│       ├── search_product
+│       ├── restock_product
+│       ├── record_sale
+│       └── update_product
+├── main
+│   ├── imports (InventoryManager, load_data, save_data, StorageError)
+│   └── Ultrabin Store Management Menu
+│       └── if, elif, else loop
+├── models
+│   ├── normalize_sku
+│   ├── normalize_text
+│   ├── normalize_price
+│   ├── normalize_int
+│   ├── validation
+│   ├── validation_positive_number
+│   ├── validation_nonnegative_number
+│   └── Class Product
+│       ├── (sku format) __init__
+│       ├── restock
+│       └── update_fields
+├── reports
+│   ├── imports
+│   ├── inventory_report
+│   ├── recursive_total_quantity
+│   ├── lowstock_report
+│   └── sales_report
+├── storage
+│   ├── imports
+│   ├── directory-searching
+│   │   └── Class StorageError(Exception)
+│   ├── load_json
+│   ├── validate_products
+│   ├── validate_sales
+│   ├── load_data
+│   └── save_data
+└── testsuite
+    └── imports/directory-searching
+        ├── Class TestInventory
+        │   ├── setUp
+        │   ├── test_add_product
+        │   ├── test_search_product
+        │   ├── test_restock_product
+        │   ├── test_sell_all_stock
+        │   ├── test_zero_quantity
+        │   ├── test_duplicate_sku
+        │   └── test_negative_restock
+        └── Class TestDataValidation
+            ├── setUp
+            ├── tearDown
+            ├── test_invalid_product_row
+            ├── test_invalid_sales_row
+            ├── test_blank_product_inputs
+            ├── test_negative_initial_quantity
+            ├── test_negative_sale_quantity
+            ├── test_malformed_products_json
+            ├── test_malformed_sales_json
+            └── test_malformed_json_preserves_inventory
+```
 
 ## DEMO MENU
 =========Ultrabin Store Management Menu=========
